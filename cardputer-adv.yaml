@@ -334,6 +334,15 @@ motion:
     address: 0x69
 
 sensor:
+  - platform: adc
+    pin: GPIO10
+    name: "Battery Voltage"
+    id: battery_voltage
+    attenuation: auto
+    update_interval: 30s
+    # Cardputer battery line is typically divided before ADC.
+    filters:
+      - multiply: 2.0
   - platform: motion
     type: acceleration_x
     name: "BMI270 Accel X"
